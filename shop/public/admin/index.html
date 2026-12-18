@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eday Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- Экран входа -->
+  <section id="login" class="login" hidden>
+    <form id="login-form" class="login-card">
+      <div class="logo big"><span class="e">e</span><span class="d">d</span><span class="a">a</span><span class="y">y</span><span class="tag">Admin</span></div>
+      <p class="muted">Панель администратора площадки</p>
+      <label>Email<input name="email" type="email" required autocomplete="username" placeholder="admin@eday.kz"></label>
+      <label>Пароль<input name="password" type="password" required autocomplete="current-password"></label>
+      <div id="login-error" class="form-error"></div>
+      <button class="btn primary wide" type="submit">Войти</button>
+      <p class="hint">Первый вход: admin@eday.kz / admin123</p>
+    </form>
+  </section>
+
+  <!-- Панель -->
+  <div id="shell" class="shell" hidden>
+    <aside class="sidebar">
+      <a class="logo" href="#/dashboard"><span class="e">e</span><span class="d">d</span><span class="a">a</span><span class="y">y</span><span class="tag">Admin</span></a>
+      <nav id="menu" class="menu">
+        <a href="#/dashboard" data-page="dashboard"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z"/></svg>Дашборд</a>
+        <a href="#/orders" data-page="orders"><svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-2 14H7v-2h10zm0-4H7v-2h10zm0-4H7V7h10z"/></svg>Заказы<span id="badge-new" class="badge" hidden></span></a>
+        <a href="#/products" data-page="products"><svg viewBox="0 0 24 24"><path d="M21.4 11.6l-9-9A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7c0 .55.22 1.05.59 1.42l9 9a2 2 0 0 0 2.82 0l7-7a2 2 0 0 0 0-2.82zM5.5 7A1.5 1.5 0 1 1 7 5.5 1.5 1.5 0 0 1 5.5 7z"/></svg>Товары</a>
+        <a href="#/users" data-page="users"><svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h7v-2.5c0-.85.33-2.34 2.37-3.47A12.4 12.4 0 0 0 8 13zm8 0c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Пользователи</a>
+      </nav>
+      <div class="me">
+        <div class="avatar" id="me-avatar">A</div>
+        <div class="me-text"><b id="me-name"></b><span id="me-email"></span></div>
+        <button id="logout" class="icon-btn" title="Выйти"><svg viewBox="0 0 24 24"><path d="M10 17l1.4-1.4L8.8 13H20v-2H8.8l2.6-2.6L10 7l-5 5zM4 5h8V3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8v-2H4z"/></svg></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1 id="page-title">Дашборд</h1>
+        <div class="topbar-right">
+          <span id="updated" class="muted small"></span>
+          <button id="refresh" class="btn">Обновить</button>
+        </div>
+      </header>
+      <div id="page" class="page"></div>
+    </main>
+  </div>
+
+  <!-- Модальное окно -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="icon-btn modal-close" data-close title="Закрыть">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
